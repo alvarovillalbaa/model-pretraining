@@ -1,5 +1,9 @@
 # model-training
 
+<!-- project-family:start -->
+> **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Model pretraining
+<!-- project-family:end -->
+
 Last updated: 2026-11-10
 
 Train and adapt models from explicit data/model inputs, locally or through external execution backends.
