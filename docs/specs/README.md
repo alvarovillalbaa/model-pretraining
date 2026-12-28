@@ -1,33 +1,61 @@
-# model-training specification
+# Model pretraining specification
 
 Last updated: 2026-12-26
 
-Status: planned. All runtime capabilities below remain planned.
+Status: planned. The target capabilities below are requirements, not current
+functions or a released wire schema.
 
 [From-scratch training stages](from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
 
-## Responsibility
+## Purpose and consumer
 
-Random initialization from an explicit architecture, base pretraining, optimizer and
-data-stream checkpointing, resume checks, sample generation and base export.
-[model-architectures](https://github.com/alvarovillalbaa/model-architectures) owns model math.
-[model-posttraining](https://github.com/alvarovillalbaa/model-posttraining) owns adaptation.
-The inherited blueprint and backlog preserve source history. The [current program](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/specs/from-scratch.md) supersedes their model sizes and responsibilities.
+Build a base language model from a declared architecture and frozen data, or
+continue pretraining from an explicitly supplied compatible checkpoint. Neither
+post-training nor serving is required to use the trainer.
 
-## First next work
+## Target interface
 
-- [ ] Build the 300M reference path with checkpoint/resume and deterministic generation.
-- [ ] Keep data and execution backends explicit optional inputs.
-- [ ] Use nanochat and autoresearch as separately pinned implementations/references; preserve upstream identity.
+- A pretraining request supplies the architecture/init policy; immutable train
+  and held-out manifest references; tokenizer identity/hash; optimizer,
+  schedule, seed, precision and resource configuration; checkpoint/output
+  destinations; and the selected execution adapter.
+- Architecture configuration/forward/cache and portable weight compatibility
+  belong to model-architectures or an external selected library. The trainer
+  owns optimization/data iteration and complete training-state resume semantics.
+- A resume request adds an exact checkpoint reference and its training-state
+  identity. It must reject incompatible architecture, tokenizer, data, or
+  optimizer-state changes rather than silently start a different experiment.
+- A run emits observed training metrics and status, resumable checkpoints, and
+  a portable model export with weights/config/tokenizer references and hashes.
+  The portable export does not require the optimizer state to be consumed.
+- Evaluation is an optional external consumer of frozen model exports. A local
+  loss/generation check does not become a capability or safety benchmark.
 
-## Interfaces and composition
+The [current program](from-scratch.md) defines the 300M reference path with
+checkpoint/resume and deterministic generation. Keep data and execution
+backends explicit. Pin nanochat and autoresearch separately and preserve
+upstream identity. The inherited blueprint and backlog preserve source history.
 
-Specify the smallest public API against the first real consumer before implementing it. Use explicit inputs, artifacts, versions, and dependency declarations. A planned interface is not an implementation.
+These are behavioral interfaces; no CLI, Python API, artifact schema, or
+adapter is implemented yet.
 
-[Inherited blueprint](blueprint.md) preserves the relevant original design sections. Provider claims, dates, estimates, and unimplemented features there are historical requirements, not new measurements.
+## Prerequisites and scope
 
-[Inherited backlog](backlog.md) records the original planning status; use the implementation status above for the current boundary.
+Use a tiny authorized local corpus and a declared tokenizer before scaling.
+The first implementation must select one model/export format and one local
+execution path, pin its environment, and record resource limits. A CPU toy
+path is acceptable; remote GPU access and paid runs retain the owner's gates.
 
-## Acceptance
+SFT, DPO/IPO/KTO/ORPO, reward-based post-training, deployment, and inference
+benchmark methodology are outside this owner. Training data curation and
+tokenizer training are upstream capabilities, not hidden side effects.
 
-The first implementation must install/run independently, declare dependencies, include a useful example and focused behavior checks, and record remaining limitations. Do not mark this project implemented solely because the documentation exists.
+## Next work and acceptance
+
+Follow [the scoped backlog](backlog.md). A first accepted implementation must
+run with its own declared environment, produce a useful local result, resume a
+checkpoint, and export a model that a separately installed consumer can load.
+Record the data/tokenizer/code/environment identities, seeds, failures, and
+observed time/cost coverage. Unknown cost remains unknown.
+
+[Blueprint](blueprint.md) · [Original source and relocation](../sources/README.md)

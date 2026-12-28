@@ -1,4 +1,4 @@
-# model-training
+# model-pretraining
 
 <!-- project-family:start -->
 > **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Model pretraining
@@ -6,30 +6,53 @@
 
 Last updated: 2026-12-26
 
-Train and adapt models from explicit data/model inputs, locally or through external execution backends.
+Train base language models and continue pretraining from explicit architecture, data, and tokenizer inputs.
 
-**Status: planned.** This repository currently contains specifications and an implementation backlog. It has no executable engine or installable package.
+**Status: planned.** This repository contains the product boundary, target
+interfaces, inherited requirements, and a scoped implementation backlog. It has
+no executable engine or installable package.
 
 [From-scratch training stages](docs/specs/from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
 
 ## Independent use
 
-Read [the component specification](docs/specs/README.md) and choose its first bounded implementation task. No runtime dependency or installation is required to use the specification.
+A researcher building or continuing a base model can use this toolkit without installing a post-training, serving, or evaluation service. Its portable model export can be adapted by any compatible post-training tool.
+
+## Start here
+
+Read [the specification](docs/specs/README.md),
+[implementation blueprint](docs/specs/blueprint.md), and
+[scoped backlog](docs/specs/backlog.md). The specification is usable without a
+runtime installation; implementation acceptance is still future work.
 
 ## Ownership
 
-Random initialization from an explicit architecture, base pretraining, optimizer and
-data-stream checkpointing, resume checks, sample generation and base export.
-[model-architectures](https://github.com/alvarovillalbaa/model-architectures) owns model math.
-[model-posttraining](https://github.com/alvarovillalbaa/model-posttraining) owns adaptation.
-The inherited blueprint and backlog preserve source history. The [current program](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/specs/from-scratch.md) supersedes their model sizes and responsibilities.
+This component owns random initialization from an explicit architecture,
+from-scratch and continued pretraining, local loss and generation checks,
+optimizer and data-stream checkpointing, resume checks, and portable base-model export.
+The [current program](docs/specs/from-scratch.md) supersedes the model sizes
+and responsibilities in the inherited blueprint and backlog.
 
-Outside this component: Standalone RL environment definitions, GPU scheduling, dataset preparation, or generic eval scoring.
+[model-architectures](https://github.com/alvarovillalbaa/model-architectures) owns
+reusable model definitions, forward/generation/cache behavior and weight-format
+compatibility. This trainer can select that library or an external implementation.
 
-## Compose
+[model-posttraining](https://github.com/alvarovillalbaa/model-posttraining) owns
+SFT, preference optimization, and reward-based adaptation of an existing model.
+Serving lifecycle and workload benchmarking have separate owners. Model-data
+and tokenizer tooling provide explicit input artifacts; this trainer does not
+own corpus curation or tokenizer research.
 
-Use independently, or register a pinned version in [Lab](https://github.com/alvarovillalbaa/ai-lab). A dependency on Lab is never required. Libraries connect through declared dependencies or explicit artifact/job interfaces.
+The repository continues the history originally named model-training; its
+canonical name is model-pretraining.
 
-[Specification and next work](docs/specs/README.md) · [Extraction provenance](docs/sources/lab-provenance.json)
+## Composition and terms
 
-MIT applies to the code and authored documentation in this repository. External datasets, model weights, provider services, and third-party projects retain their own terms.
+Lab may assemble pinned releases of this component; this component never
+requires Lab or a sibling checkout. Exchanges use explicit versioned artifact
+or endpoint references. Optional adapters must declare their own dependencies.
+
+[Source history and relocation map](docs/sources/README.md) explains the split.
+MIT covers authored code and documentation. Third-party models, data, tools,
+and services retain their own terms. No source recovery, paid job, provider
+acceptance, or scientific result is established by these specifications.
