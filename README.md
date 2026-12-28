@@ -1,6 +1,10 @@
 # model-pretraining
 
-Last updated: 2026-11-10
+<!-- project-family:start -->
+> **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Model pretraining
+<!-- project-family:end -->
+
+Last updated: 2026-12-26
 
 Train base language models and continue pretraining from explicit architecture, data, and tokenizer inputs.
 
@@ -8,7 +12,9 @@ Train base language models and continue pretraining from explicit architecture, 
 interfaces, inherited requirements, and a scoped implementation backlog. It has
 no executable engine or installable package.
 
-## Independent consumer
+[From-scratch training stages](docs/specs/from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+
+## Independent use
 
 A researcher building or continuing a base model can use this toolkit without installing a post-training, serving, or evaluation service. Its portable model export can be adapted by any compatible post-training tool.
 
@@ -21,9 +27,11 @@ runtime installation; implementation acceptance is still future work.
 
 ## Ownership
 
-This component owns from-scratch pretraining,
-continued pretraining/cooldown, local training loss and generation checks,
-resumable training state, and portable base-model export orchestration.
+This component owns random initialization from an explicit architecture,
+from-scratch and continued pretraining, local loss and generation checks,
+optimizer and data-stream checkpointing, resume checks, and portable base-model export.
+The [current program](docs/specs/from-scratch.md) supersedes the model sizes
+and responsibilities in the inherited blueprint and backlog.
 
 [model-architectures](https://github.com/alvarovillalbaa/model-architectures) owns
 reusable model definitions, forward/generation/cache behavior and weight-format

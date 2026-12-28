@@ -1,9 +1,11 @@
 # Model pretraining specification
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
 Status: planned. The target capabilities below are requirements, not current
 functions or a released wire schema.
+
+[From-scratch training stages](from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
 
 ## Purpose and consumer
 
@@ -28,6 +30,11 @@ post-training nor serving is required to use the trainer.
   The portable export does not require the optimizer state to be consumed.
 - Evaluation is an optional external consumer of frozen model exports. A local
   loss/generation check does not become a capability or safety benchmark.
+
+The [current program](from-scratch.md) defines the 300M reference path with
+checkpoint/resume and deterministic generation. Keep data and execution
+backends explicit. Pin nanochat and autoresearch separately and preserve
+upstream identity. The inherited blueprint and backlog preserve source history.
 
 These are behavioral interfaces; no CLI, Python API, artifact schema, or
 adapter is implemented yet.
