@@ -7,3 +7,4 @@
 - [From-scratch](docs/specs/from-scratch.md)
 - [Original inputs and provenance](SOURCES.md)
 - [Evidence limits](GAPS.md)
+- [Model card template](reports/model_card.md)
