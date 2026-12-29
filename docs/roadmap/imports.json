@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "imports": [
+    {
+      "source": "alvarovillalbaa/model-architectures",
+      "subdirectory": "packages/model-architectures",
+      "main": {
+        "commit": "cf29391619576e67ba612c64bc9c93d54021fa1a",
+        "tree": "144e63e5b70c587b218b50121510a88086659d8f",
+        "files": 13
+      },
+      "review": {
+        "commit": "c9905108709c6fc3fcb37763388b49eab1b40eaf",
+        "tree": "a73fdc6c4d91962f0e862252b02a11df7affb5ad",
+        "files": 17
+      },
+      "open_pr": "https://github.com/alvarovillalbaa/model-architectures/pull/1"
+    }
+  ]
+}
