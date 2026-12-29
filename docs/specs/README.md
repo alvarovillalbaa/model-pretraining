@@ -58,4 +58,4 @@ checkpoint, and export a model that a separately installed consumer can load.
 Record the data/tokenizer/code/environment identities, seeds, failures, and
 observed time/cost coverage. Unknown cost remains unknown.
 
-[Blueprint](blueprint.md) · [Original source and relocation](../sources/README.md)
+[Blueprint](blueprint.md) · [Original source and relocation](../../SOURCES.md)
