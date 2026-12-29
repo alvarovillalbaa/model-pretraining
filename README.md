@@ -12,7 +12,7 @@ Train base language models and continue pretraining from explicit architecture, 
 interfaces, inherited requirements, and a scoped implementation backlog. It has
 no executable engine or installable package.
 
-[From-scratch training stages](docs/specs/from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[From-scratch training stages](docs/specs/from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Independent use
 

@@ -1,6 +1,6 @@
 # From-scratch pretraining program
 
-[Pretraining contract](README.md) · [Shapes and routing](https://github.com/alvarovillalbaa/model-architectures/blob/main/docs/specs/family.md) · [Training and serving roadmap](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md) · [Decision model](https://github.com/alvarovillalbaa/model-architectures/blob/main/docs/specs/decision-model.md) · [Post-training](https://github.com/alvarovillalbaa/model-posttraining/blob/main/docs/specs/method-discovery.md)
+[Pretraining contract](README.md) · [Shapes and routing](https://github.com/alvarovillalbaa/model-architectures/blob/main/docs/specs/family.md) · [Training and serving roadmap](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md) · [Decision model](https://github.com/alvarovillalbaa/model-architectures/blob/main/docs/specs/decision-model.md) · [Post-training](https://github.com/alvarovillalbaa/model-posttraining/blob/main/docs/specs/method-discovery.md)
 
 **Active plan from 2026-12-26.** All five targets start from random initialization. The first is a full 300M-class model. Shorten runs and contexts for debugging while retaining the approved parameter count. Only the original historical projections use the previous size ladder. Adaptation, upcycling from trained weights and continued pretraining need distinct lineage and cannot substitute for a from-scratch milestone.
 

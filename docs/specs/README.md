@@ -5,7 +5,7 @@ Last updated: 2026-12-26
 Status: planned. The target capabilities below are requirements, not current
 functions or a released wire schema.
 
-[From-scratch training stages](from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[From-scratch training stages](from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Purpose and consumer
 
