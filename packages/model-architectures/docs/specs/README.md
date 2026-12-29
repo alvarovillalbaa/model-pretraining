@@ -15,7 +15,7 @@ Status: planned; all interfaces below are intended behavior.
   compatibility; it does not restore optimizer or data-loader state.
 - Consumers can supply external training loops, inference runtimes and probes.
 
-[Five model sizes](family.md) · [Model discovery and prior art](decision-model.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[Five model sizes](family.md) · [Model discovery and prior art](decision-model.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## First implementation and acceptance
 

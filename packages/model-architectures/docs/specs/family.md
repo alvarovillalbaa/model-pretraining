@@ -1,6 +1,6 @@
 # Five from-scratch model sizes
 
-[Contract](README.md) · [Training stages](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/specs/from-scratch.md) · [Integrated plan](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md) · [Decision research](decision-model.md)
+[Contract](README.md) · [Training stages](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/specs/from-scratch.md) · [Integrated plan](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md) · [Decision research](decision-model.md)
 
 **Design proposal, 2026-12-26.** Five nominal sizes only. The first implementation constructs the full **300M** dense model. For rapid checks, shorten batches and sequences, exercise isolated tensor operators or perform shape analysis. Never train a reduced-width language model as a shortcut. Every from-scratch candidate must reach 300,000,000 unique trainable parameters at initialization. Validate exact tensor totals against its manifest before dispatch. Nominal labels are decimal billions or millions. Proposed tolerance is ±1% with the hard minimum taking precedence.
 

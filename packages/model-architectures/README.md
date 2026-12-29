@@ -12,7 +12,7 @@ consumers can use independently.
 **Status: planned.** This repository owns requirements, target interfaces and
 source lineage. It has no implemented model, Python package or training engine.
 
-[Five model sizes](docs/specs/family.md) · [Model discovery and prior art](docs/specs/decision-model.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[Five model sizes](docs/specs/family.md) · [Model discovery and prior art](docs/specs/decision-model.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Independent consumer and contract
 
@@ -23,7 +23,7 @@ weight-format compatibility. A consumer need not install a pretraining trainer.
 
 [Specification and acceptance](docs/specs/README.md) ·
 [Model-family blueprint](docs/specs/blueprint.md) ·
-[Source lineage](docs/sources/lineage.json)
+[Source lineage](docs/provenance/lineage.json)
 
 Model-pretraining owns optimization, data iteration, training-state resume and
 base-model export orchestration. Model-posttraining owns adaptation. Model-serving
@@ -37,3 +37,5 @@ compatible releases but is never required by this product.
 MIT covers authored documentation. External weights, code and datasets retain
 their terms. No GPU use, model execution, recovered implementation or scientific
 result is established by this planned home.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
