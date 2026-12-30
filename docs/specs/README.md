@@ -1,9 +1,12 @@
 # Model pretraining specification
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
-Status: planned. The target capabilities below are requirements, not current
-functions or a released wire schema.
+Status: local callback-based CPU candidate. The bounded current API and
+checkpoint format are documented in [replay.md](../references/replay.md).
+The [300M interval driver](../references/dense-step.md#run-one-checkpoint-interval)
+coordinates full-size batch selection and optimizer boundaries. Its local
+verification separates schedule replay from a real training run.
 
 ## Purpose and consumer
 
@@ -29,8 +32,14 @@ post-training nor serving is required to use the trainer.
 - Evaluation is an optional external consumer of frozen model exports. A local
   loss/generation check does not become a capability or safety benchmark.
 
-These are behavioral interfaces; no CLI, Python API, artifact schema, or
-adapter is implemented yet.
+The candidate exposes `Trainer`, `RunConfig`, `ObjectiveResult`, and a
+checkpoint-inspection CLI. Fresh runs write `training-checkpoint/v2` by
+default. Selecting the per-epoch sampler writes `training-checkpoint/v3`,
+which binds its sampler rule. Existing v1 and v2 checkpoints restore and
+continue with their recorded schedule and sampler behavior.
+The candidate requires no architecture package and loads no artifact-supplied
+code. Lab selects an explicit external model callback and portable serializer.
+[Checkpoint versions](../references/replay.md#learning-rate-schedule-and-checkpoint-versions) · [Per-epoch sampler](../references/replay.md#select-per-epoch-sampler-verification)
 
 ## Prerequisites and scope
 
@@ -50,5 +59,11 @@ run with its own declared environment, produce a useful local result, resume a
 checkpoint, and export a model that a separately installed consumer can load.
 Record the data/tokenizer/code/environment identities, seeds, failures, and
 observed time/cost coverage. Unknown cost remains unknown.
+
+The [A01 source study](../../../lab/docs/results/2026/11-17/training-resume.md)
+passed 30 process-restart equivalence cases, 18 effective omitted-state controls
+and three complete-tokenizer rejection controls. Independent source consumers
+loaded actual trained exports. The later two-wheel/three-environment acceptance
+also passed, including actual installed training and a trainer-free consumer.
 
 [Blueprint](blueprint.md) · [Original source and relocation](../sources/README.md)

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-pretraining"
+version = "0.1.0"
+description = "Explicit local optimization, resumable sampler and complete JSON checkpoints"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+model-pretraining = "model_pretraining.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

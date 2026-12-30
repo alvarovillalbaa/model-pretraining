@@ -1,17 +1,20 @@
 # Pretraining backlog
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
-All engine work remains planned. The
+The bounded [CPU replay candidate](../references/replay.md) has source evidence;
+separate wheel/fresh-install acceptance also passed. The
 [original mixed backlog](../sources/pre-expansion/backlog.md) is historical.
 
-- [ ] Select one tiny architecture implementation from model-architectures or an external library, local runtime, tokenizer input and portable export format.
-- [ ] Implement declared train/validation data loading without implicit corpus downloads.
-- [ ] Implement causal model training, optimizer/schedule and local validation loss.
-- [ ] Save complete training state and reject incompatible resume requests.
-- [ ] Prove checkpoint resume and generation on a bounded local fixture.
-- [ ] Export weights/config/tokenizer references loadable by an independent consumer.
-- [ ] Add one selected scaled-training adapter after the local path and budget gates pass.
+- [x] Select one tiny architecture implementation from model-architectures, local runtime, complete authored tokenizer and portable export format for A01.
+- [x] Consume frozen authored train/validation records without corpus downloads; general streaming loaders remain planned.
+- [x] Implement callback-based optimization/scheduling and verify actual causal-model training and held-out loss in Lab.
+- [x] Save complete training state and reject incompatible resume requests.
+- [x] Prove checkpoint resume and generation on a bounded local source fixture.
+- [x] Export weights/config/tokenizer references loadable by a trainer-free source consumer.
+- [x] Accept the two local wheels in three isolated environments and load a trained export in the separately installed architecture consumer.
+- [x] Add an opt-in [FP32 interval driver](../references/dense-step.md#run-one-checkpoint-interval) for the 300M schedules.
+- [ ] Validate an actual full-size optimizer interval and restore with approved data and resources.
 - [ ] Compare controlled data/model variants with recorded code, inputs, resources and failures.
 
 SFT, preference losses, reward loops, and managed post-training adapters are
