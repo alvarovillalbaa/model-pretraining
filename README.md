@@ -14,6 +14,14 @@ no executable engine or installable package.
 
 [From-scratch training stages](docs/specs/from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
+## Models and training
+
+The [model-architectures](packages/model-architectures/README.md) package area holds the [five model shapes](packages/model-architectures/docs/specs/family.md) and [decision experiment](packages/model-architectures/docs/specs/decision-model.md). Keep weights and forward passes usable by other trainers and inference clients. The root trainer owns optimization, state and restart. Both areas remain specifications.
+
+[2027 implementation plan](docs/roadmap/2027.md) · [Import revisions and original pull requests](docs/roadmap/imports.json)
+
+The import records preserve the main tree and the later documentation review tree. The latter is the proposed package snapshot. Compare its Git tree ID with `git rev-parse HEAD:packages/NAME` at the migration revision. History and old revision links remain in the original repository. Review any later changes there before retiring its write path.
+
 ## Independent use
 
 A researcher building or continuing a base model can use this toolkit without installing a post-training, serving, or evaluation service. Its portable model export can be adapted by any compatible post-training tool.
@@ -33,7 +41,7 @@ optimizer and data-stream checkpointing, resume checks, and portable base-model 
 The [current program](docs/specs/from-scratch.md) supersedes the model sizes
 and responsibilities in the inherited blueprint and backlog.
 
-[model-architectures](https://github.com/alvarovillalbaa/model-architectures) owns
+[model-architectures](packages/model-architectures/README.md) owns
 reusable model definitions, forward/generation/cache behavior and weight-format
 compatibility. This trainer can select that library or an external implementation.
 
