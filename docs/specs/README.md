@@ -5,7 +5,7 @@ Last updated: 2026-12-26
 Status: planned. The target capabilities below are requirements, not current
 functions or a released wire schema.
 
-[From-scratch training stages](from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[From-scratch training stages](from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Purpose and consumer
 
@@ -58,4 +58,4 @@ checkpoint, and export a model that a separately installed consumer can load.
 Record the data/tokenizer/code/environment identities, seeds, failures, and
 observed time/cost coverage. Unknown cost remains unknown.
 
-[Blueprint](blueprint.md) · [Original source and relocation](../sources/README.md)
+[Blueprint](blueprint.md) · [Original source and relocation](../../SOURCES.md)

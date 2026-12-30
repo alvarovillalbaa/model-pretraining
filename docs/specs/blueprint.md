@@ -4,7 +4,7 @@ Last updated: 2026-11-10
 
 Status: planned. This projection narrows the original Lab design to the base
 training product. The exact mixed source remains in
-[the pre-expansion snapshot](../sources/pre-expansion/blueprint.md).
+[the pre-expansion snapshot](../provenance/pre-expansion/blueprint.md).
 
 ## First local vertical slice
 
@@ -40,6 +40,6 @@ identities. Preserve failure metrics and partial artifacts.
 The former generic training blueprint also contained SFT/DPO/RL requirements.
 Their current owner is
 [model-posttraining](https://github.com/alvarovillalbaa/model-posttraining).
-The [relocation map](../sources/repository-expansion-map.json) records original
+The [relocation map](../provenance/repository-expansion-map.json) records original
 Lab sections 5, 9, 10 and 11 as pretraining inputs and section 12 as post-training
 input. It does not assert that either engine is implemented.
