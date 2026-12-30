@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-architectures"
+version = "0.1.0"
+description = "Bounded causal attention reference and portable weight contract"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+model-architectures = "model_architectures.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

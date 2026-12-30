@@ -26,12 +26,12 @@ For one supervised token, the optimizer's update loss equals the callback's
 loss sum and the first Adam moment is `(1 - beta1)` times the gradient if
 clipping is inactive. Lab checks this handoff with a very confident token
 prediction and an independent decimal calculation.
-[Packed token loss check](../../../lab/docs/results/2026/11-20/confident-token-loss.md)
+Packed token loss check (local Lab record `docs/results/2026/11-20/confident-token-loss.md`)
 
 An objective whose reported scalar loss rounds to zero can still supply a
 representable derivative. The Bernoulli handoff checks that this derivative
 survives a checkpoint made mid-accumulation and reaches both AdamW moments
-on the next update. [Worked checkpoint example](../../../lab/docs/results/2026/11-25/saturated-bernoulli-gradient.md)
+on the next update. Worked checkpoint example (local Lab record `docs/results/2026/11-25/saturated-bernoulli-gradient.md`)
 
 The objective must keep all mutable state in the supplied parameters/model RNG.
 Hidden framework RNGs, mutable closures and worker processes are outside the
@@ -70,7 +70,7 @@ and the remaining count against the number of microbatches already applied
 by the optimizer. Before the first update, pending and cumulative loss sums
 must equal each other because both cover the same calls. These checks run
 before restore opens a dataset.
-[Count partition example](theory.md#separate-pending-and-completed-objective-counts) · [Indexed restore check](../../../lab/docs/results/2026/11-20/checkpoint-objective-counts.md)
+[Count partition example](theory.md#separate-pending-and-completed-objective-counts) · Indexed restore check (local Lab record `docs/results/2026/11-20/checkpoint-objective-counts.md`)
 
 `export(serializer)` calls an explicitly selected backend serializer with model
 parameters and run/checkpoint lineage. The resulting portable model must be
@@ -83,7 +83,7 @@ named inside a checkpoint.
 
 The [independent quadratic example](../../examples/quadratic.py) needs no model
 library. Fifteen component tests and the
-[A01 causal-model source study](../../../lab/docs/results/2026/11-17/training-resume.md)
+A01 causal-model source study (local Lab record `docs/results/2026/11-17/training-resume.md`)
 passed, including interruption inside accumulation and delayed sampler-RNG
 divergence. Separate local-wheel acceptance passed with a trainer-only environment,
 combined actual training and an independent architecture-only model consumer.
@@ -107,7 +107,7 @@ To reproduce the remaining trace and checkpoint bytes, use the same runtime,
 caller context, data and optimizer arithmetic. New runs have a distinct identity
 even with identical inputs. To apply the new schedule to those inputs, start a
 new run. Missing or unexpected schedule identities reject during inspection.
-[Local source and wheel verification](../../../lab/docs/results/2026/11-20/training-schedule-replay.md)
+Local source and wheel verification (local Lab record `docs/results/2026/11-20/training-schedule-replay.md`)
 
 ## Select per-epoch sampler verification
 
@@ -131,7 +131,7 @@ epochs completed. Structural checkpoint inspection checks the schema and
 state shape. Compatible restore establishes seed consistency on the matching
 runtime. Late v1 and v2 checkpoints carry the state of a continuing random
 stream and rely on the caller's saved checkpoint digest.
-[Worked sampler derivation](theory.md#derive-the-shuffle-for-any-epoch) · [Real-shard verification](../../../lab/docs/results/2026/11-25/epoch-sampler-restore.md)
+[Worked sampler derivation](theory.md#derive-the-shuffle-for-any-epoch) · Real-shard verification (local Lab record `docs/results/2026/11-25/epoch-sampler-restore.md`)
 
 ## Check compatibility before opening the dataset
 
@@ -150,7 +150,7 @@ For a file-backed source, defer its layout open to the `IndexedRecords.scan`
 callback. Constructing the callback can then name a layout without reading
 it. Lab's runnable example rejects a wrong layout identity and an impossible
 pending objective count before reading any layout bytes.
-[Worked indexed restore](../../../lab/docs/results/2026/11-25/indexed-training-scan.md)
+Worked indexed restore (local Lab record `docs/results/2026/11-25/indexed-training-scan.md`)
 
 For example, the same three documents may fit in either three small shards
 or one large shard. Their ordered training rows can hash identically. When
@@ -159,7 +159,7 @@ checkpoint for the small shards rejects the large-shard context before
 opening its manifest. With the original context, restore reads each shard
 and rebuilds the dataset identity. A successful read restores any pending
 gradient accumulation along with the other saved state.
-[Lab restore checks](../../../lab/docs/results/2026/11-20/checkpoint-restore-preflight.md)
+Lab restore checks (local Lab record `docs/results/2026/11-20/checkpoint-restore-preflight.md`)
 
 ## Indexed training records
 
@@ -183,7 +183,7 @@ The existing 1,024-record and 1 MiB canonical dataset limits apply. This is
 bounded indexed access with a complete initial pass and a checkpointed
 permutation. Larger-than-memory and distributed training need separate
 contracts and resource measurements.
-[Lab comparison and pending-accumulation restore](../../../lab/docs/results/2026/11-20/indexed-token-training.md)
+Lab comparison and pending-accumulation restore (local Lab record `docs/results/2026/11-20/indexed-token-training.md`)
 
 Dataset representation affects both startup and sampled-step costs. Eager
 training holds the decoded rows in memory after setup. Indexed training holds
@@ -192,7 +192,7 @@ for a fixed run, add setup time to the measured training interval. If the
 per-step cost is approximately constant, an estimate for `n` steps is
 `setup + n × step`. The actual cost can depend on the sampled positions,
 shard widths and cache state, so measure setup and training separately.
-[Matched wall time and Python allocation measurements](../../../lab/docs/results/2026/11-20/indexed-token-cost.md)
+Matched wall time and Python allocation measurements (local Lab record `docs/results/2026/11-20/indexed-token-cost.md`)
 
 ### Fetch a sampled batch through one callback
 
@@ -207,7 +207,7 @@ aborts the microstep before the objective runs or owned state advances.
 The optional callback changes how a batch is fetched. Dataset identity still
 hashes the ordered canonical rows, and the checkpoint uses the same format.
 Eager, indexed and batched indexed readers can resume the same checkpoint when
-those rows and all other run identities agree. [Matched batch verification](../../../lab/docs/results/2026/11-20/indexed-token-batch.md)
+those rows and all other run identities agree. Matched batch verification (local Lab record `docs/results/2026/11-20/indexed-token-batch.md`)
 
 ### Build row identity during dataset verification
 
@@ -222,10 +222,10 @@ duplicate, extra or reordered position aborts the startup or restore.
 The scanner can feed rows to the trainer as it checks and decodes a pinned
 source. The training path later verifies `read` or `read_batch` against those
 same pins. Restoring runs the scan again and compares the rebuilt identity
-with the checkpoint. [Single-pass startup and restore](../../../lab/docs/results/2026/11-20/indexed-token-scan.md)
+with the checkpoint. Single-pass startup and restore (local Lab record `docs/results/2026/11-20/indexed-token-scan.md`)
 
 An upstream scanner can verify tokenization before projecting training
 rows. For example, a Model Data indexed reader can call the pinned
 encoder during its shard scan and compare the exact token sequence.
 The trainer then binds the projected rows to the checkpoint identity.
-[Tokenizer-to-trainer example](../../../lab/docs/results/2026/11-20/token-shard-encoding-verification.md)
+Tokenizer-to-trainer example (local Lab record `docs/results/2026/11-20/token-shard-encoding-verification.md`)

@@ -4,7 +4,7 @@ Last updated: 2026-12-26
 
 The bounded [CPU replay candidate](../references/replay.md) has source evidence;
 separate wheel/fresh-install acceptance also passed. The
-[original mixed backlog](../sources/pre-expansion/backlog.md) is historical.
+[original mixed backlog](../provenance/pre-expansion/backlog.md) is historical.
 
 - [x] Select one tiny architecture implementation from model-architectures, local runtime, complete authored tokenizer and portable export format for A01.
 - [x] Consume frozen authored train/validation records without corpus downloads; general streaming loaders remain planned.

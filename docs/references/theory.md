@@ -60,13 +60,13 @@ Likewise, `(3e-200, -4e-200)` has a nonzero norm even though its squared
 components round to zero. With `C = 1e-200`, the two components passed to
 AdamW are `6e-201` and `-8e-201`. A finite trace still requires the norm
 itself to fit in a float. Try the trainer's authored large- and small-gradient
-cases alongside the [pinned token-shard restart](../../../lab/docs/results/2026/11-20/pretraining-gradient-range.md).
+cases alongside the pinned token-shard restart (local Lab record `docs/results/2026/11-20/pretraining-gradient-range.md`).
 
 A loss callback can also recover a finite logit before handing its
 gradient to the trainer. The Bernoulli fixture checks the resulting loss,
 mean gradient, Adam moments, and checkpoint resume from a partial
 accumulation window.
-[Worked callback handoff](../../../lab/docs/results/2026/11-25/bernoulli-logit-cancellation.md)
+Worked callback handoff (local Lab record `docs/results/2026/11-25/bernoulli-logit-cancellation.md`)
 
 ## Keep a representable AdamW update through underflow
 
@@ -129,7 +129,7 @@ digest and cursor checks alone accept both. A restore in epoch zero
 reruns the single shuffle on the compatible runtime and compares both
 the order and RNG state before any dataset read. Later epochs carry their
 saved permutation and RNG under the caller's checkpoint pin.
-[Indexed shard regression](../../../lab/docs/results/2026/11-20/first-epoch-sampler-restore.md)
+Indexed shard regression (local Lab record `docs/results/2026/11-20/first-epoch-sampler-restore.md`)
 
 ## Derive the shuffle for any epoch
 
@@ -165,7 +165,7 @@ The trace measures which verified rows the trainer supplied. The selected
 objective defines how their payloads contribute to the loss and gradient.
 The checkpoint preserves the sampler and numeric training state so the next
 step uses the same sample after restore.
-[Lab sample and restart verification](../../../lab/docs/results/2026/11-21/training-trace-record-identity.md)
+Lab sample and restart verification (local Lab record `docs/results/2026/11-21/training-trace-record-identity.md`)
 
 ### Keep the random stream alive across a restart
 
@@ -184,7 +184,7 @@ that contribution unscaled, even with the same weights and rows.
 The trainer now rejects that state before it opens the manifest or
 reads a shard. A genuine restart reproduces both draws and the final
 checkpoint.
-[Stochastic shard replay](../../../lab/docs/results/2026/11-21/pretraining-checkpoint-rng.md)
+Stochastic shard replay (local Lab record `docs/results/2026/11-21/pretraining-checkpoint-rng.md`)
 
 Before any objective call, restore can recreate the full model RNG state
 from `model_seed`. Later calls can consume different kinds and numbers
@@ -211,7 +211,7 @@ next microbatch contribution by an inflated target count. The aggregate
 total alone allows this distribution. Restore checks both parts before
 reading indexed data. Before any update, the pending loss sum also equals
 the cumulative loss sum because their histories coincide.
-[Lab indexed checkpoint example](../../../lab/docs/results/2026/11-20/checkpoint-objective-counts.md)
+Lab indexed checkpoint example (local Lab record `docs/results/2026/11-20/checkpoint-objective-counts.md`)
 
 `objective_weight_seen` is cumulative across a resume. It includes work in
 the pending accumulation buffer because those microsteps already ran and
@@ -220,7 +220,7 @@ reaching 96 means the retained run advanced by 48 targets. An extra
 microstep executed after that checkpoint can be repeated after restore.
 The retained-run meter counts one contribution from that step. Counting
 executed work gives two contributions.
-[Worked checkpoint accounting](../../../lab/docs/results/2026/11-20/checkpoint-usage-budget.md)
+Worked checkpoint accounting (local Lab record `docs/results/2026/11-20/checkpoint-usage-budget.md`)
 
 ## Interpolate the learning-rate endpoints
 

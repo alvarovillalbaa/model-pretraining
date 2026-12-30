@@ -1,0 +1,11 @@
+{
+  "canonical_owner": "alvarovillalbaa/model-architectures",
+  "derived_file": "src/model_architectures/attention.py",
+  "derived_sha256": "05e29ba52bb6aeea56b9f09455a7b6215201f413334ca47f60c087da054ada26",
+  "license": "Authored MIT code; no downloaded weights or external source implementation",
+  "relationship": "Original analytic math is unchanged apart from its module documentation. A01 introduces an actual independent trainer and portable-weight consumer, so reusable model math now has its canonical product owner. The old Lab fixture remains frozen historical A04 evidence and is not imported by this package.",
+  "schema": "architecture-reference-provenance/v1",
+  "upstream_file": "experiments/packing_contract/reference_attention.py",
+  "upstream_repository": "alvarovillalbaa/lab",
+  "upstream_sha256": "95988e9f85c36ea00acddb6450df0eb02cc5226cbba174a265bc90cd8d6af842"
+}

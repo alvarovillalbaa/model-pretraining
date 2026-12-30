@@ -1,12 +1,14 @@
 # Model pretraining specification
 
-Last updated: 2026-12-26
+Last updated: 2026-12-30
 
 Status: local callback-based CPU candidate. The bounded current API and
 checkpoint format are documented in [replay.md](../references/replay.md).
 The [300M interval driver](../references/dense-step.md#run-one-checkpoint-interval)
 coordinates full-size batch selection and optimizer boundaries. Its local
 verification separates schedule replay from a real training run.
+
+[From-scratch training stages](from-scratch.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Purpose and consumer
 
@@ -41,6 +43,11 @@ The candidate requires no architecture package and loads no artifact-supplied
 code. Lab selects an explicit external model callback and portable serializer.
 [Checkpoint versions](../references/replay.md#learning-rate-schedule-and-checkpoint-versions) · [Per-epoch sampler](../references/replay.md#select-per-epoch-sampler-verification)
 
+The [current program](from-scratch.md) defines the 300M reference path with
+checkpoint/resume and deterministic generation. Keep data and execution
+backends explicit. Pin nanochat and autoresearch separately and preserve
+upstream identity. The inherited blueprint and backlog preserve source history.
+
 ## Prerequisites and scope
 
 Use a tiny authorized local corpus and a declared tokenizer before scaling.
@@ -60,10 +67,10 @@ checkpoint, and export a model that a separately installed consumer can load.
 Record the data/tokenizer/code/environment identities, seeds, failures, and
 observed time/cost coverage. Unknown cost remains unknown.
 
-The [A01 source study](../../../lab/docs/results/2026/11-17/training-resume.md)
+The A01 source study (local Lab record `docs/results/2026/11-17/training-resume.md`)
 passed 30 process-restart equivalence cases, 18 effective omitted-state controls
 and three complete-tokenizer rejection controls. Independent source consumers
 loaded actual trained exports. The later two-wheel/three-environment acceptance
 also passed, including actual installed training and a trainer-free consumer.
 
-[Blueprint](blueprint.md) · [Original source and relocation](../sources/README.md)
+[Blueprint](blueprint.md) · [Original source and relocation](../../SOURCES.md)
