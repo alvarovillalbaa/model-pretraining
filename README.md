@@ -13,6 +13,9 @@ December schedules, validate the full tensor inventory and implement the
 packed objective. The historical CPU optimizer below has a smaller parameter
 limit and cannot execute the 300M schedules.
 
+The [explicit response-mask check](docs/references/response-loss.md) reads
+a fixed external fixture by path and checks each next-token contribution.
+
 The [FP32 update adapter](docs/references/dense-step.md) accepts a separately
 provided 300M graph, tensor runtime, scheduled batch and checkpoint writer.
 The [interval driver](docs/references/dense-step.md#run-one-checkpoint-interval)
